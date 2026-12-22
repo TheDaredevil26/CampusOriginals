@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-base);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mesh-blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: 0.65;
+  will-change: transform;
+}
+
+.mesh-blob-orange {
+  width: 560px;
+  height: 560px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(252, 128, 25, 0.36) 0%, rgba(252, 128, 25, 0) 70%);
+  animation: meshDriftA 30s ease-in-out infinite alternate;
+}
+
+.mesh-blob-peach {
+  width: 620px;
+  height: 620px;
+  bottom: -160px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(255, 94, 98, 0.28) 0%, rgba(255, 94, 98, 0) 70%);
+  animation: meshDriftB 30s ease-in-out infinite alternate;
+}
+
+.mesh-blob-violet {
+  width: 500px;
+  height: 500px;
+  top: 32%;
+  left: 42%;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.22) 0%, rgba(167, 139, 250, 0) 70%);
+  animation: meshDriftC 30s ease-in-out infinite alternate;
+}
+
+@keyframes meshDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(80px, 60px, 0) scale(1.08); }
+}
+
+@keyframes meshDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-90px, -50px, 0) scale(1.06); }
+}
+
+@keyframes meshDriftC {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-60px, 70px, 0) scale(0.94); }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-card);
+}
+
+.glass-raised {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-raised);
+  border-radius: var(--radius-card);
+}
+
+.glass-floating {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-floating);
+  border-radius: var(--radius-pill);
+}
+
+.glass-dark {
+  background: rgba(27, 30, 43, 0.72);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 36px rgba(27, 30, 43, 0.24);
+  color: #FFFFFF;
+  border-radius: var(--radius-card);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-card,
+  .glass-raised,
+  .glass-floating {
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .glass-dark {
+    background: rgba(27, 30, 43, 0.94);
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.35) 25%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(255, 255, 255, 0.35) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSlide 1.4s infinite linear;
+}
+
+@keyframes shimmerSlide {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh-blob,
+  .shimmer {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,43 @@
+:root {
+  --orange-500: #FC8019;
+  --orange-600: #E8680A;
+  --orange-100: #FFF1E5;
+  --coral-500: #FF5E62;
+  --ink-900: #1B1E2B;
+  --ink-500: #686B78;
+  --veg: #0F8A3C;
+  --nonveg: #E43B4F;
+  --success: #1BA672;
+  --warning: #F5A524;
+  --bg-base: #FFF7F0;
+
+  --radius-chip: 12px;
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 8px 32px rgba(252, 128, 25, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-raised: 0 14px 40px rgba(252, 128, 25, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-floating: 0 20px 52px rgba(27, 30, 43, 0.14), 0 8px 24px rgba(252, 128, 25, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--ink-900);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Sora', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

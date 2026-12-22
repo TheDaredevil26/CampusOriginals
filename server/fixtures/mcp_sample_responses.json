@@ -1,0 +1,28 @@
+{
+  "recordedAt": "2026-12-22T00:00:00.000Z",
+  "note": "Recorded fixture shapes mirroring Swiggy Food MCP responses for offline fallback",
+  "search_restaurants": [
+    {
+      "id": "mcp-rest-flame-bun",
+      "name": "Flame & Bun Co.",
+      "cuisine": "Burgers, Fries & Shakes",
+      "etaMins": 22,
+      "rating": 4.4
+    }
+  ],
+  "update_food_cart": {
+    "itemTotal": 227,
+    "deliveryFee": 25,
+    "taxes": 11,
+    "billTotal": 263,
+    "couponDiscount": 0
+  },
+  "fetch_food_coupons": [
+    {
+      "code": "CAMPUS20",
+      "title": "₹20 off on Hostel Combos",
+      "discount": 20,
+      "minOrder": 119
+    }
+  ]
+}
